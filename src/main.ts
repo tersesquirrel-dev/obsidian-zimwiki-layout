@@ -3,6 +3,7 @@ import { registerPageAttachments } from './attachments/page-attachments';
 import { registerExplorerPatches } from './explorer';
 import { setExplorerOptions } from './explorer/options';
 import { registerEmptyUntitledCleanup } from './notes/empty-untitled';
+import { registerFolderNoteMove } from './notes/move-folder-note';
 import {
 	DEFAULT_SETTINGS,
 	ZimWikiLayoutSettings,
@@ -23,6 +24,7 @@ export default class ZimWikiLayoutPlugin extends Plugin {
 		this.refreshExplorer = registerExplorerPatches(this);
 		registerPageAttachments(this, () => this.settings.pageAttachmentFolder);
 		registerEmptyUntitledCleanup(this, () => this.settings.deleteEmptyUntitled);
+		registerFolderNoteMove(this, () => this.settings.folderNotes);
 		this.addSettingTab(new ZimWikiLayoutSettingTab(this.app, this));
 	}
 

@@ -57,7 +57,7 @@ export class ZimWikiLayoutSettingTab extends PluginSettingTab {
 			containerEl,
 			'folderNotes',
 			'Folder notes',
-			'Show a note and the folder of the same name beside it as one item. Selecting the folder opens the note.',
+			'Show a note and the folder of the same name beside it as one item. Selecting the folder opens the note, and moving or renaming either one moves or renames the other.',
 		);
 		this.addToggle(
 			containerEl,
