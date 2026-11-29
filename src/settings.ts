@@ -7,7 +7,7 @@ export interface ZimWikiLayoutSettings {
 	hiddenFolders: string[];
 	/** Show how many sub-pages each folder has. */
 	showFolderCount: boolean;
-	/** Hide non-Markdown files and folders that contain no notes. */
+	/** Hide non-Markdown files and folders that hold only such files. */
 	showOnlyNotes: boolean;
 	/** Sort files and folders together by name instead of folders first. */
 	interleavedSort: boolean;
@@ -69,7 +69,7 @@ export class ZimWikiLayoutSettingTab extends PluginSettingTab {
 			containerEl,
 			'showOnlyNotes',
 			'Show only notes',
-			'Hide attachments and other non-Markdown files, and folders with no notes inside them.',
+			'Hide attachments and other non-Markdown files, and folders that hold only those files.',
 		);
 		this.addToggle(
 			containerEl,

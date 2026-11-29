@@ -12,24 +12,35 @@ function isNote(file: TAbstractFile): file is TFile {
 	return file instanceof TFile && file.extension === 'md';
 }
 
-/** True if the folder or any folder beneath it contains a note. */
-function containsNote(folder: TFolder): boolean {
+type FolderContents = 'note' | 'files' | 'empty';
+
+/**
+ * What a folder holds, looking at everything beneath it: a note, only
+ * non-note files, or no files at all.
+ */
+function folderContents(folder: TFolder): FolderContents {
+	let result: FolderContents = 'empty';
 	for (const child of folder.children) {
-		if (isNote(child)) return true;
+		if (isNote(child)) return 'note';
+		if (child instanceof TFile) result = 'files';
 	}
 	for (const child of folder.children) {
-		if (child instanceof TFolder && containsNote(child)) return true;
+		if (!(child instanceof TFolder)) continue;
+		const contents = folderContents(child);
+		if (contents === 'note') return 'note';
+		if (contents === 'files') result = 'files';
 	}
-	return false;
+	return result;
 }
 
 /**
- * Folders are shown unless hidden; with "show only notes" on, they must
- * also contain notes somewhere beneath them.
+ * Folders are shown unless hidden; with "show only notes" on, folders that
+ * hold files but no notes (such as attachment folders) are hidden too.
+ * Empty folders stay visible so newly created ones can be used.
  */
 export function isVisibleFolder(folder: TFolder): boolean {
 	if (isInHiddenFolder(folder)) return false;
-	return !explorerOptions().showOnlyNotes || containsNote(folder);
+	return !explorerOptions().showOnlyNotes || folderContents(folder) !== 'files';
 }
 
 /**
