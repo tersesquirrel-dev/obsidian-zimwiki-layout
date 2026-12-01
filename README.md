@@ -17,7 +17,7 @@ Projects/            ← its sub-pages and attachments
 
 Each feature can be turned on or off in **Settings → ZimWiki Layout**. All of them are on by default.
 
-- **Folder notes:** a note and the folder of the same name beside it appear as one item. Selecting the folder's name opens the note and expands the folder. The arrow still expands and collapses it.
+- **Folder notes:** a note and the folder of the same name beside it appear as one item. Selecting the folder's name opens the note and expands the folder. The arrow still expands and collapses it. Moving or renaming either one moves or renames the other, and deleting the folder moves the note to the trash too. Deleting just the note leaves the folder and its sub-pages alone.
 - **Interleaved sort:** files and folders are sorted together by name instead of folders first. This applies to the file name sort orders. Sorting by modified or created time keeps Obsidian's default.
 - **Show only notes:** attachments and other non-Markdown files are hidden, along with folders that have no notes anywhere inside them.
 - **Show folder count:** each folder shows how many sub-pages it has.
@@ -27,7 +27,7 @@ Each feature can be turned on or off in **Settings → ZimWiki Layout**. All of 
 
 Pages are also shown brighter than plain folders: notes and folders with a folder note use the normal text colour, while folders without one are dimmed.
 
-The plugin only changes how the file explorer shows the vault and where new attachments are saved. It never moves, renames or edits existing files (apart from trashing empty untitled notes), and turning it off restores Obsidian's default explorer.
+The plugin only changes how the file explorer shows the vault and where new attachments are saved. It never moves, renames or edits existing files, apart from keeping folder notes with their folders and trashing empty untitled notes, and turning it off restores Obsidian's default explorer.
 
 ## Compatibility
 
