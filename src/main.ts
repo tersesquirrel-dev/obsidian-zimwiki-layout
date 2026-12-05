@@ -6,6 +6,7 @@ import { registerFolderNoteDelete } from './notes/delete-folder-note';
 import { registerEmptyUntitledCleanup } from './notes/empty-untitled';
 import { registerFolderNoteMove } from './notes/move-folder-note';
 import { registerFolderNoteMenu } from './notes/folder-note-menu';
+import { registerNoteMenu } from './notes/note-menu';
 import {
 	DEFAULT_SETTINGS,
 	ZimWikiLayoutSettings,
@@ -29,6 +30,7 @@ export default class ZimWikiLayoutPlugin extends Plugin {
 		registerFolderNoteMove(this, () => this.settings.folderNotes);
 		registerFolderNoteDelete(this, () => this.settings.folderNotes);
 		registerFolderNoteMenu(this, () => this.settings.folderNotes);
+		registerNoteMenu(this, () => this.settings.folderNotes);
 		this.addSettingTab(new ZimWikiLayoutSettingTab(this.app, this));
 	}
 
