@@ -1,6 +1,6 @@
 {
 	"name": "obsidian-zimwiki-layout",
-	"version": "0.1.0",
+	"version": "0.2.0",
 	"description": "Makes the Obsidian file explorer behave like a ZimWiki notebook tree",
 	"main": "main.js",
 	"type": "module",
