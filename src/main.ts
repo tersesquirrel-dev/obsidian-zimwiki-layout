@@ -2,11 +2,10 @@ import { Plugin } from 'obsidian';
 import { registerPageAttachments } from './attachments/page-attachments';
 import { registerExplorerPatches } from './explorer';
 import { setExplorerOptions } from './explorer/options';
-import { registerFolderNoteDelete } from './notes/delete-folder-note';
-import { registerEmptyUntitledCleanup } from './notes/empty-untitled';
+import { registerEmptyNoteCleanup } from './notes/empty-notes';
+import { registerFolderCleanup } from './notes/folder-cleanup';
 import { registerFolderNoteMove } from './notes/move-folder-note';
-import { registerFolderNoteMenu } from './notes/folder-note-menu';
-import { registerNoteMenu } from './notes/note-menu';
+import { registerPageMenu } from './notes/page-menu';
 import {
 	DEFAULT_SETTINGS,
 	ZimWikiLayoutSettings,
@@ -26,11 +25,13 @@ export default class ZimWikiLayoutPlugin extends Plugin {
 		this.applySettings();
 		this.refreshExplorer = registerExplorerPatches(this);
 		registerPageAttachments(this, () => this.settings.pageAttachmentFolder);
-		registerEmptyUntitledCleanup(this, () => this.settings.deleteEmptyUntitled);
+		registerEmptyNoteCleanup(this, () => this.settings.deleteEmptyUntitled);
 		registerFolderNoteMove(this, () => this.settings.folderNotes);
-		registerFolderNoteDelete(this, () => this.settings.folderNotes);
-		registerFolderNoteMenu(this, () => this.settings.folderNotes);
-		registerNoteMenu(this, () => this.settings.folderNotes);
+		registerFolderCleanup(this, {
+			deleteFolderNotes: () => this.settings.folderNotes,
+			removeEmptyFolders: () => this.settings.deleteEmptyUntitled,
+		});
+		registerPageMenu(this, () => this.settings.folderNotes);
 		this.addSettingTab(new ZimWikiLayoutSettingTab(this.app, this));
 	}
 

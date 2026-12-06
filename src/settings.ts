@@ -15,7 +15,11 @@ export interface ZimWikiLayoutSettings {
 	folderNotes: boolean;
 	/** Save attachments in a folder named after the page they are added to. */
 	pageAttachmentFolder: boolean;
-	/** Move empty "Untitled" notes to the trash when their tab is closed. */
+	/**
+	 * Move empty notes to the trash when their tab is closed, and remove
+	 * folders left empty. (Named for its first version, which only handled
+	 * "Untitled" notes; kept so saved settings still apply.)
+	 */
 	deleteEmptyUntitled: boolean;
 }
 
@@ -57,7 +61,7 @@ export class ZimWikiLayoutSettingTab extends PluginSettingTab {
 			containerEl,
 			'folderNotes',
 			'Folder notes',
-			'Show a note and the folder of the same name beside it as one item. Selecting the folder opens the note, moving or renaming either one moves or renames the other, and deleting the folder also deletes the note.',
+			'Show a note and the folder of the same name beside it as one page. Selecting the page opens the note, moving or renaming either one moves or renames the other, and deleting the page deletes both. The right-click menu offers New note beside a page and New sub note inside it.',
 		);
 		this.addToggle(
 			containerEl,
@@ -86,8 +90,8 @@ export class ZimWikiLayoutSettingTab extends PluginSettingTab {
 		this.addToggle(
 			containerEl,
 			'deleteEmptyUntitled',
-			'Delete empty untitled notes',
-			'Move an empty "Untitled" note to the trash when you close its tab or switch the tab to another note.',
+			'Delete empty notes and folders',
+			'Move a completely empty note to the trash when you close its tab or switch the tab to another note. Remove folders left empty when notes are deleted or moved, working up the tree.',
 		);
 
 		new Setting(containerEl)

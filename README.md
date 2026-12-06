@@ -17,17 +17,22 @@ Projects/            ← its sub-pages and attachments
 
 Each feature can be turned on or off in **Settings → ZimWiki Layout**. All of them are on by default.
 
-- **Folder notes:** a note and the folder of the same name beside it appear as one item. Selecting the folder's name opens the note and expands the folder. The arrow still expands and collapses it. Moving or renaming either one moves or renames the other, and deleting the folder moves the note to the trash too. Deleting just the note leaves the folder and its sub-pages alone. Right-clicking a folder that has no note offers **New folder note**, which creates the note beside it. A folder that has one offers **Delete folder note** above **Delete**, which deletes just the note. Right-clicking a note offers **New note**, which creates a note beside it, and **New sub note**, which creates a note in its folder of sub-pages, creating the folder if needed.
+- **Folder notes:** a note and the folder of the same name beside it appear as one page. Selecting the page opens the note and expands the folder. The arrow still expands and collapses it. Moving or renaming either one moves or renames the other. The file explorer's right-click menu treats notes and folders alike as pages:
+    - **New note** creates a note beside the page.
+    - **New sub note** creates a note inside the page's folder, creating the folder if needed.
+    - **Delete** deletes the page: the note, its folder and everything in the folder.
+
+    Obsidian's **New folder** is removed from the menu, since folders come and go with sub notes.
 - **Interleaved sort:** files and folders are sorted together by name instead of folders first. This applies to the file name sort orders. Sorting by modified or created time keeps Obsidian's default.
 - **Show only notes:** attachments and other non-Markdown files are hidden, along with folders that have no notes anywhere inside them.
 - **Show folder count:** each folder shows how many sub-pages it has.
 - **Store attachments with the page:** pasted and dropped attachments are saved in the folder named after the page, e.g. `Projects/Plan/diagram.png` for `Projects/Plan.md`. The folder is created when needed. This overrides the attachment location in **Settings → Files and links**. Turn it off to use Obsidian's own setting again.
-- **Delete empty untitled notes:** when the last tab showing an empty `Untitled` note closes, or switches to another note, the note is moved to the trash, following your setting in **Settings → Files and links → Deleted files**. A note is kept if it has any text or a folder of sub-pages beside it. Only the English default names are recognised (`Untitled`, `Untitled 1`, ...).
+- **Delete empty notes and folders:** when the last tab showing an empty note (no content at all, so even a space or a blank line keeps it) closes, or switches to another note, the note is moved to the trash, following your setting in **Settings → Files and links → Deleted files**. An empty folder note goes too; its folder of sub-pages stays. When deleting or moving notes leaves a folder empty, the folder is removed, then its parent if that's now empty too, and so on until a folder still holds something. A removed folder's note is kept. The hidden folders below are never removed.
 - **Hidden folders:** folders listed here are hidden from the file explorer with everything inside them. Their notes still work for templates, links and search. `Templates` is hidden by default.
 
 Pages are also shown brighter than plain folders: notes and folders with a folder note use the normal text colour, while folders without one are dimmed.
 
-The plugin only changes how the file explorer shows the vault and where new attachments are saved. It never moves, renames or edits existing files, apart from keeping folder notes with their folders and trashing empty untitled notes, and turning it off restores Obsidian's default explorer.
+The plugin only changes how the file explorer shows the vault and where new attachments are saved. It never moves, renames or edits existing files, apart from keeping folder notes with their folders and removing empty notes and folders, and turning it off restores Obsidian's default explorer.
 
 ## Compatibility
 

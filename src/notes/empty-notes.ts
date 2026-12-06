@@ -1,7 +1,4 @@
-import { Plugin, TFile, TFolder, WorkspaceLeaf } from 'obsidian';
-
-/** Names Obsidian gives new notes: "Untitled", "Untitled 1", "Untitled 2", ... */
-const UNTITLED_NAME = /^Untitled( \d+)?$/;
+import { Plugin, TFile, WorkspaceLeaf } from 'obsidian';
 
 /**
  * How long to wait after a tab closes before checking the note, so Obsidian
@@ -9,16 +6,16 @@ const UNTITLED_NAME = /^Untitled( \d+)?$/;
  */
 const SAVE_DELAY_MS = 1000;
 
-function isUntitledNote(file: TFile): boolean {
-	return file.extension === 'md' && UNTITLED_NAME.test(file.basename);
+function isNote(file: TFile): boolean {
+	return file.extension === 'md';
 }
 
 /**
- * Moves new, empty "Untitled" notes to the trash when the last tab showing
- * them is closed, while `isEnabled` returns true. Notes with any text, or
- * with a folder of sub-pages beside them, are kept.
+ * Moves empty notes to the trash when the last tab showing them is closed or
+ * switched to another note, while `isEnabled` returns true, as ZimWiki drops
+ * pages with no text. A folder note's folder of sub-pages stays.
  */
-export function registerEmptyUntitledCleanup(plugin: Plugin, isEnabled: () => boolean): void {
+export function registerEmptyNoteCleanup(plugin: Plugin, isEnabled: () => boolean): void {
 	const { workspace, vault, fileManager } = plugin.app;
 	const timers = new Set<number>();
 	let openNotes = new Map<WorkspaceLeaf, TFile>();
@@ -39,11 +36,10 @@ export function registerEmptyUntitledCleanup(plugin: Plugin, isEnabled: () => bo
 	const isOpen = (file: TFile) => [...snapshot().values()].includes(file);
 
 	const trashIfEmpty = async (file: TFile) => {
-		if (!isEnabled() || !isUntitledNote(file)) return;
+		if (!isEnabled() || !isNote(file)) return;
 		if (vault.getAbstractFileByPath(file.path) !== file || isOpen(file)) return;
-		const folder = vault.getAbstractFileByPath(file.path.slice(0, -'.md'.length));
-		if (folder instanceof TFolder) return;
-		if ((await vault.read(file)).trim() !== '') return;
+		// Only a truly empty file: even a space or a blank line counts as content.
+		if ((await vault.read(file)) !== '') return;
 		await fileManager.trashFile(file);
 	};
 
@@ -57,7 +53,7 @@ export function registerEmptyUntitledCleanup(plugin: Plugin, isEnabled: () => bo
 		if (!isEnabled()) return;
 
 		for (const file of closed) {
-			if (!isUntitledNote(file)) continue;
+			if (!isNote(file)) continue;
 			const timer = window.setTimeout(() => {
 				timers.delete(timer);
 				trashIfEmpty(file).catch((error) => {
